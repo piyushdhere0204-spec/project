@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tissue Culture | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#e6f4ea,#f8fff9);
+      overflow-x:hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    header{
+      height:70px;
+      background:rgba(143,191,159,0.95);
+      backdrop-filter:blur(10px);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 50px;
+      color:#fff;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    }
+    header h1{font-size:22px;font-weight:600;display:flex;gap:8px;align-items:center;}
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      margin-left:30px;
+      font-weight:500;
+      position:relative;
+    }
+    nav a::after{
+      content:"";
+      position:absolute;
+      width:0;height:2px;
+      background:#1b5e20;
+      left:0;bottom:-6px;
+      transition:0.3s;
+    }
+    nav a:hover::after{width:100%;}
+
+    /* ===== LOGIN PAGE ===== */
+    .login-page{
+      min-height:calc(100vh - 70px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .login-card{
+      width:380px;
+      padding:40px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.75);
+      backdrop-filter:blur(15px);
+      box-shadow:0 30px 60px rgba(0,0,0,0.15);
+      animation:pop 1s ease;
+    }
+    @keyframes pop{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
+
+    .login-card h2{text-align:center;color:#1b5e20;margin-bottom:10px;}
+    .login-card p{text-align:center;color:#555;margin-bottom:25px;}
+    .login-card input{
+      width:100%;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid #ccc;
+      margin-bottom:18px;
+      outline:none;
+      transition:0.3s;
+    }
+    .login-card input:focus{border-color:#2e7d32;box-shadow:0 0 0 3px rgba(46,125,50,0.2);}    
+    .login-card button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg,#2e7d32,#66bb6a);
+      color:#fff;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .login-card button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(46,125,50,0.4);}    
+
+    /* ===== DASHBOARD ===== */
+    /* .dashboard{
+      display:none; */
+      .dashboard{
+  display:block;
+      padding:50px;
+      animation:fade 0.8s ease;
+    }
+    @keyframes fade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+    .welcome{
+      font-size:30px;
+      color:#1b5e20;
+      margin-bottom:10px;
+    }
+    .subtext{color:#555;margin-bottom:35px;}
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      margin-bottom:40px;
+    }
+    .stat{
+      background:#fff;
+      border-radius:20px;
+      padding:25px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .stat::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,transparent,rgba(46,125,50,0.15));
+    }
+    .stat h3{color:#2e7d32;margin-bottom:8px;}
+    .stat span{font-size:28px;font-weight:600;color:#1b5e20;}
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+    .card{
+      background:rgba(255,255,255,0.85);
+      backdrop-filter:blur(8px);
+      border-radius:22px;
+      padding:30px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.15);
+      transition:0.4s;
+    }
+    .card:hover{transform:translateY(-10px) scale(1.02);}    
+    .card h4{color:#2e7d32;margin-bottom:10px;font-size:18px;}
+    .card p{font-size:14px;color:#555;line-height:1.6;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌱 Tissue Culture</h1>
+  <nav>
+    <a href="/index2.html">Home</a>
+    <a href="/trees.html">Trees</a>
+    <a href="/Team.html">Team</a>
+  </nav>
+</header>
+
+<!-- LOGIN -->
+<!-- <section class="login-page" id="loginPage">
+  <div class="login-card">
+    <h2>Hello Scientist 👋</h2>
+    <p>Enter your name to grow something amazing</p>
+    <input type="text" id="username" placeholder="Your Name">
+   
+    <button onclick="login()">Enter Dashboard</button>
+  </div>
+</section> -->
+
+<!-- DASHBOARD -->
+<section class="dashboard" id="dashboard">
+  <div class="welcome" id="welcomeText"></div>
+  <div class="subtext">Your personal plant tissue culture command center</div>
+
+  <div class="stats">
+    <div class="stat"><h3>Active Cultures</h3><span>128</span></div>
+    <div class="stat"><h3>Healthy Plants</h3><span>96%</span></div>
+    <div class="stat"><h3>Species Stored</h3><span>42</span></div>
+    <div class="stat"><h3>Lab Efficiency</h3><span>88%</span></div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h4>🧪 Culture Management</h4><p>Monitor explants, media composition, and growth stages with precision.</p></div>
+    <div class="card"><h4>🌿 Micropropagation</h4><p>Scale elite plant varieties with contamination-free tissue techniques.</p></div>
+    <div class="card"><h4>📊 Analytics & Reports</h4><p>Visualize survival rate, growth trends, and production cycles.</p></div>
+    <div class="card"><h4>🌳 Germplasm Bank</h4><p>Secure long-term conservation of valuable plant genetic resources.</p></div>
+  </div>
+</section>
+
+<script>
+  // function login(){
+  //   const name=document.getElementById('username').value.trim();
+  //   if(!name){alert('Please enter your name');return;}
+  //   document.getElementById('loginPage').style.display='none';
+  //   document.getElementById('dashboard').style.display='block';
+  //   document.getElementById('welcomeText').innerHTML=`Hello <b>${name}</b> 🌱`;
+  // }
+</script>
+<script>
+  const username = localStorage.getItem("loggedInUser");
+
+  if (!username) {
+    // If user opens dashboard directly
+    window.location.href = "index.html"; // login page
+  } else {
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("welcomeText").innerHTML =
+      `Hello <b>${username}</b> 🌱`;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tissue Culture Lab</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #e9f5ea;
+            overflow-x: hidden;
+        }
+
+        /* ------------------------- NAVBAR (FROST GLASS) ------------------------- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: rgba(12, 92, 44, 0.45); /* Transparent */
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: 0.4s ease-in-out;
+        }
+
+        /* NAVBAR SCROLL ANIMATION */
+        .scrolled {
+            background: rgba(12, 92, 44, 0.75);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        nav .logo {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: slideDown 1.2s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li {
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        /* Glow Hover Effect */
+        nav ul li:hover {
+            color: #a6ffbd;
+            text-shadow: 0 0 8px #92ffb7;
+        }
+
+        /* Underline animation */
+        nav ul li::after {
+            content: '';
+            width: 0%;
+            height: 2px;
+            background: #a6ffbd;
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            transition: 0.3s ease;
+        }
+
+        nav ul li:hover::after {
+            width: 100%;
+        }
+
+        /* ------------------------- HERO SECTION ------------------------- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 40px;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            max-width: 50%;
+        }
+
+        .hero-text h1 {
+            font-size: 50px;
+            color: #0c5c2c;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .hero button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #0c5c2c;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(12, 92, 44, 0.3);
+        }
+
+        .hero button:hover {
+            background: #2fb463;
+            transform: translateY(-4px);
+        }
+
+        /* Animated Floating Plant */
+        .plant {
+            width: 40%;
+            animation: float 4s infinite ease-in-out, fadeIn 2s;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ------------------------- ABOUT SECTION ------------------------- */
+        #about {
+            padding: 60px;
+            text-align: center;
+            background: white;
+            animation: fadeIn 1.5s ease;
+        }
+
+        #about h2 {
+            color: #0c5c2c;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        #about p {
+            font-size: 18px;
+            color: #333;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        /* ------------------------- USER SECTION ------------------------- */
+        #user {
+            padding: 60px;
+            text-align: center;
+            background: #dff6e1;
+            animation: fadeIn 1.5s ease;
+        }
+
+        #user h2 {
+            color: #0c5c2c;
+            font-size: 36px;
+        }
+
+        /* ------------------------- LOGIN MODAL ------------------------- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 15px;
+            text-align: center;
+            animation: scaleIn 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #0c5c2c;
+            border-radius: 5px;
+        }
+
+        .modal-content button {
+            padding: 10px 20px;
+            background: #0c5c2c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal-content button:hover {
+        }
+
+        .close-btn {
+            float: right;
+            cursor: pointer;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">🌱 Tissue Culture Project</div>
+        <ul>
+            <!-- <li onclick="scrollToSection('home')">Home</li> -->
+            <a href="/about.html"  <li onclick="scrollToSection('about')" style="color: white;">About</li></a>
+          <a href="/trees.html">   <li onclick="scrollToSection('about')" style="color: white;">Trees</li></a>
+            <!-- <li onclick="scrollToSection('user')">Team</li> -->
+            <!-- <li onclick="openLogin()">Login</li> -->
+               <a href="/Team.html">   <li onclick="scrollToSection('about')" style="color: white;">Team</li></a>
+               <a href="/message.html">   <li onclick="scrollToSection('about')" style="color: white;">Feedback</li></a>
+            <a href="/login2.html"><li style="color: white;">Register/login</li></a>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Advancing Plant Tissue Culture Technology</h1>
+            <p>Explore scientific methods of plant regeneration, micropropagation, and biotechnology innovation.</p>
+            <!-- <button onclick="openLogin()">Get Started</button>
+        <script>
+function openLogin() {
+    window.location.href = "/page/login2.html";
+}
+</script> -->
+<button id="startBtn">Get Started</button>
+
+<script>
+document.getElementById("startBtn").addEventListener("click", function () {
+    window.location.href = "./login2.html"; 
+});
+</script>
+
+        </div>
+
+        <img src="/main.png" class="plant">
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2>🌿✨ IT-Integrated Tissue Culture</h2>
+        <p>
+            Tissue culture is a cutting-edge biotechnological technique where tiny pieces of plant tissue are grown into complete, healthy plants...
+        </p>
+    </section>
+
+    <!-- USER SECTION -->
+    <section id="user">
+        <h2>User Dashboard</h2>
+        <p>Here users can access lab records, plant growth data, and monitoring tools.</p>
+    </section>
+
+    <!-- LOGIN MODAL -->
+    <!-- <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <h3>Login</h3>
+            <input type="text" placeholder="Username">
+            <input type="password" placeholder="Password">
+            <button>Login</button>
+        </div>
+    </div> -->
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        /* NAVBAR SCROLL DETECTOR */
+        window.addEventListener("scroll", function() {
+            let nav = document.getElementById("navbar");
+            if (window.scrollY > 40) {
+                nav.classList.add("scrolled");
+            } else {
+                nav.classList.remove("scrolled");
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Our Team | Tissue Culture Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #2f6f4e;
+      --secondary: #8fbfa3;
+      --light: #eef7ef;
+      --card: #ffffff;
+      --text-dark: #1f2933;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--text-dark);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--secondary);
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .nav-links a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* HEADER */
+    .team-header {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+
+    .team-header h1 {
+      color: var(--primary);
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .team-header p {
+      color: #4b5563;
+      font-size: 16px;
+    }
+
+    /* TEAM GRID */
+    .team-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    /* TEAM CARD */
+    .team-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      background: var(--secondary);
+      color: white;
+      font-size: 36px;
+      font-weight: 600;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      margin-bottom: 15px;
+    }
+
+    .team-card h3 {
+      color: var(--primary);
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .team-card p {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 15px;
+    }
+
+    /* SOCIAL LINKS */
+    .social-links a {
+      color: var(--primary);
+      margin: 0 8px;
+      font-size: 18px;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #1e4f38;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #dfeee4;
+      font-size: 14px;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🌱 Tissue Culture Project</div>
+    <div class="nav-links">
+      <a href="index2.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="trees.html">Trees</a>
+      <!-- <a href="team.html">Team</a> -->
+      <a href="login2.html">Register/Login</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="team-header">
+    <h1>Meet Our Team</h1>
+    <p>Dedicated minds behind plant tissue culture innovation</p>
+  </section>
+
+  <!-- TEAM CARDS -->
+  <section class="team-container">
+
+    <!-- MEMBER 1 -->
+    <div class="team-card">
+      <div class="avatar">A</div>
+      <h3>Animesh Sakharkar</h3>
+      <p></p>
+      <div class="social-links">
+        <a href="mailto:sakharkaranish666@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/animesh-sakharkar-27b0b4397/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/Animesh-in-06" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+    <!-- MEMBER 2 -->
+    <div class="team-card">
+      <div class="avatar">S</div>
+      <h3>Sanket Sirsat</h3>
+      <p></p>
+      <div class="social-links">
+        <a href="sanketsirsat40@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/sanket-sirsat-aa803338b/"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/sanketsirsat40-dot"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+    <!-- MEMBER 3 -->
+    <div class="team-card">
+      <div class="avatar">K</div>
+      <h3>Krish Thakre</h3>
+      
+      <div class="social-links">
+        <a href="krishthakare54@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/krish-thakare-b9a015395?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/krishthakare54-blip"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+        <!-- MEMBER 4 -->
+    <div class="team-card">
+      <div class="avatar">C</div>
+      <h3>Chaitanya Ghatge</h3>
+      <p></p>
+      <div class="social-links">
+        <a href="mailto:sneha@email.com"><i class="fas fa-envelope"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+        <!-- MEMBER 5 -->
+    <div class="team-card">
+      <div class="avatar">P</div>
+      <h3>Piyush Dhere</h3>
+      <p></p>
+      <div class="social-links">
+        <a href="mailto:sneha@email.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/piyush-dhere-7005a73a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+        <!-- MEMBER 6 -->
+    <div class="team-card">
+      <div class="avatar">A</div> 
+      <h3>Ankit Shinde</h3>
+      <p></p>
+      <div class="social-links">
+        <a href="mailto:sneha@email.com"><i class="fas fa-envelope"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Tissue Culture Project | All Rights Reserved
+  </footer>
+
+</body>
+</html>

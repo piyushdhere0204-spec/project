@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tissue Culture — About Section</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --soft-green-bg: #e8f5e9;
+  --card-white: #ffffff;
+  --highlight-light: #ecfdf5;
+  --highlight-border: #cce3d3;
+  --text-dark: #1b5e20;
+  --text-normal: #374151;
+  --shadow-soft: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+body{
+  margin:0;
+  padding:40px;
+  font-family:'Poppins', sans-serif;
+  background: var(--soft-green-bg);
+  color:#0f172a;
+}
+
+/* Main Section */
+.about-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+  align-items:center;
+}
+
+/* Clean White Card (Reference Theme) */
+.about-content{
+  background: var(--card-white);
+  border-radius:18px;
+  padding:30px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid #e2f2e6;
+  animation: fadeUp 0.6s ease forwards;
+  opacity:0;
+}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0);}
+}
+
+.about-content h2{
+  font-size:32px;
+  margin:0 0 10px;
+  color: var(--text-dark);
+}
+
+.about-content p{
+  line-height:1.6;
+  color: var(--text-normal);
+  margin-bottom:20px;
+}
+
+/* Small highlight boxes */
+.highlight-boxes{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:20px;
+}
+
+.box{
+  background: var(--highlight-light);
+  padding:18px;
+  border-radius:16px;
+  border:1px solid var(--highlight-border);
+  color: var(--text-dark);
+  font-weight:600;
+  box-shadow: var(--shadow-soft);
+  opacity:0;
+  transform:translateY(10px);
+  animation: popIn 0.5s ease forwards;
+}
+
+.box:nth-child(1){animation-delay:0.15s}
+.box:nth-child(2){animation-delay:0.25s}
+.box:nth-child(3){animation-delay:0.35s}
+.box:nth-child(4){animation-delay:0.45s}
+
+@keyframes popIn{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Image Grid */
+.about-images{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.img-card{
+  height:200px;
+  border-radius:16px;
+  background-size:cover;
+  background-position:center;
+  box-shadow: var(--shadow-soft);
+  border:1px solid #d9e7dc;
+  position:relative;
+  overflow:hidden;
+  animation: fadeUp 0.8s ease both;
+}
+
+/* Slight white overlay for soft look */
+.img-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0.12);
+}
+
+/* Image URLs */
+.img1{background-image:url('https://images.unsplash.com/photo-1581091012184-5c1d9acb51b7?q=80');}
+.img2{background-image:url('https://images.unsplash.com/photo-1524594081293-190a2fe0baae?q=80');}
+.img3{background-image:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80');}
+.img4{background-image:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80');}
+
+/* Responsive */
+@media(max-width:900px){
+  .about-section{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<section class="about-section">
+
+  <!-- About Content -->
+  <div class="about-content">
+    <h2>About Tissue Culture</h2>
+    <p>
+      Tissue culture is a modern plant propagation technique that produces disease-free, genetically identical, and high-yield saplings. This method plays a crucial role in conserving rare species and accelerating large-scale plant production.
+    </p>
+
+    <div class="highlight-boxes">
+      <div class="box">🌿 Disease-free plants</div>
+      <div class="box">🌱 Rapid multiplication</div>
+      <div class="box">🌳 High survival rate</div>
+      <div class="box">🧪 Controlled lab growth</div>
+    </div>
+  </div>
+
+  <!-- Image Grid -->
+  <div class="about-images">
+    <div class="img-card img1"></div>
+    <div class="img-card img2"></div>
+    <div class="img-card img3"></div>
+    <div class="img-card img4"></div>
+  </div>
+
+</section>
+
+</body>
+</html>

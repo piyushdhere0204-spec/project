@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Will you go on a date with me?</title>
+<style>
+  :root{
+    --bg1: #ffe6f0;
+    --bg2: #fff3cc;
+    --accent: #ff6fa3;
+    --accent2: #6fa3ff;
+    --card: rgba(255,255,255,0.9);
+    --shadow: 0 10px 30px rgba(0,0,0,0.12);
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: radial-gradient(circle at 10% 20%, var(--bg1), transparent 25%),
+                radial-gradient(circle at 90% 80%, var(--bg2), transparent 20%),
+                linear-gradient(135deg, #fff 0%, #f8faff 100%);
+    transition: background 800ms ease, filter 800ms ease;
+    overflow:hidden;
+  }
+
+  /* Card / dialog */
+  .card{
+    width: min(720px, 94vw);
+    max-width: 720px;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+    text-align:center;
+    position:relative;
+    overflow:visible;
+  }
+  .title{
+    font-size: 28px;
+    font-weight:700;
+    margin: 6px 0 12px 0;
+    color:#333;
+  }
+  .subtitle{
+    color:#666;
+    font-size:15px;
+    margin-bottom:20px;
+  }
+
+  .dialog-emoji{font-size:38px; display:block; margin-bottom:10px;}
+  .buttons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    align-items:center;
+    margin-top:8px;
+  }
+  button.cta{
+    outline:none;
+    border:0;
+    padding:12px 22px;
+    border-radius:14px;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    user-select:none;
+  }
+  button.cta:active{ transform: translateY(2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+  .yes{
+    background: linear-gradient(90deg,#ff9ac0,#ffd36b);
+    color:#2b1532;
+  }
+  .no{
+    background: linear-gradient(90deg,#cfd9ff,#f9b0e0);
+    color:#2b1532;
+    position:relative;
+  }
+
+  /* little helper to contain the moving no button */
+  .button-area{
+    position:relative;
+    width: 100%;
+    height: 120px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* small popup dialog that appears after NO click */
+  .mini-popup{
+    position:absolute;
+    top:-16px;
+    left:50%;
+    transform:translateX(-50%);
+    background: #fff;
+    border-radius:12px;
+    padding:10px 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    font-weight:600;
+    color:#333;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 220ms ease, transform 220ms cubic-bezier(.2,.9,.2,1);
+  }
+  .mini-popup.show{ opacity:1; transform:translateX(-50%) translateY(-10px); }
+
+  /* Confetti / celebration stage (hidden initially) */
+  .celebrate{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:30;
+  }
+
+  /* Confetti pieces */
+  .confetti{
+    position:absolute;
+    width:10px;height:16px;
+    will-change: transform, opacity;
+    border-radius:3px;
+    opacity:0;
+    transform-origin:center;
+    animation:conf-drop 2500ms linear forwards;
+  }
+  @keyframes conf-drop{
+    0%{ transform: translateY(-20vh) rotate(0deg) scale(1); opacity:1;}
+    100%{ transform: translateY(110vh) rotate(720deg) scale(.9); opacity:0;}
+  }
+
+  /* firecracker style bursts from top */
+  .burst{
+    position:absolute;
+    width:6px;height:30px;
+    top:-40px;
+    left:50%;
+    transform-origin:center;
+    opacity:0;
+  }
+  .spark{
+    position:absolute;
+    width:4px;height:12px;border-radius:50%;
+    opacity:0;
+  }
+
+  /* cute animated header embellishments */
+  .hearts{
+    position:absolute;
+    left:10px; top:8px;
+    display:flex; gap:8px;
+  }
+  .heart{
+    width:18px;height:18px;border-radius:6px; background:linear-gradient(90deg,#ff9ac0,#ffd36b);
+    transform-origin:center;
+    animation:heartbeat 1800ms infinite;
+  }
+  .heart:nth-child(2){ animation-delay:420ms; width:14px; height:14px; border-radius:4px; }
+  @keyframes heartbeat{
+    0%{ transform:scale(.86) rotate(-8deg); }
+    25%{ transform:scale(1.08) rotate(2deg); }
+    50%{ transform:scale(.96) rotate(-3deg); }
+    100%{ transform:scale(.86) rotate(-8deg); }
+  }
+
+  /* finale modal */
+  .final-card{
+    position:fixed;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%) scale(.96);
+    background: linear-gradient(135deg,#fff2f9,#f3ffff);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 18px 40px rgba(0,0,0,.18);
+    z-index:60;
+    display:none;
+    text-align:center;
+  }
+  .final-card.show{ display:block; animation:pop-in 360ms cubic-bezier(.2,.9,.2,1) forwards;}
+  @keyframes pop-in{ to{ transform:translate(-50%,-50%) scale(1);} }
+
+  /* smaller text */
+  .muted{ color:#4b4b4b; font-size:13px; margin-top:8px; }
+
+  /* responsive tweaks */
+  @media (max-width:480px){
+    .title{font-size:20px}
+    .subtitle{font-size:13px}
+    .button-area{height:140px}
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="hearts" aria-hidden="true">
+    <div class="heart"></div><div class="heart"></div>
+  </div>
+
+  <div class="dialog-emoji">😋</div>
+  <div class="title">Will you go on a date with me?</div>
+  <div class="subtitle">Say yes and I'll plan a lovely surprise ✨</div>
+
+  <div class="button-area" id="buttonArea" aria-hidden="false">
+    <div class="mini-popup" id="miniPopup">pleaseeeee🥺</div>
+    <button class="cta yes" id="yesBtn">YES</button>
+    <button class="cta no" id="noBtn" style="margin-left:14px;">NO</button>
+  </div>
+</div>
+
+<!-- celebration layer -->
+<div class="celebrate" id="celebrate"></div>
+
+<!-- final modal after YES -->
+<div class="final-card" id="finalCard">
+  <div style="font-size:22px;font-weight:800">yayyy finallyyy you said yesss... 🤭</div>
+  <div class="muted">our date will be fixed soon — can't wait! 💕</div>
+  <div style="margin-top:16px">
+    <button class="cta yes" id="thankBtn" style="padding:10px 16px;border-radius:12px;">thank you so much pisaa LYSM</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Configuration & state
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const miniPopup = document.getElementById('miniPopup');
+  const celebrate = document.getElementById('celebrate');
+  const finalCard = document.getElementById('finalCard');
+  const buttonArea = document.getElementById('buttonArea');
+  const card = document.getElementById('card');
+  const messages = [
+    "pleaseeeee🥺",
+    "isaaapisaaa pleaseeee😙",
+    "pleasee chall n maaaa 😭",
+    "please click yes once for a surprise "
+  ];
+  let noClickCount = 0;
+  const loopLimit = messages.length;
+
+  // Helper: play a pop / crack sound using WebAudio
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playPop(){
+    try{
+      const t = audioCtx.currentTime;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(880, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + 0.28);
+    }catch(e){}
+  }
+  function playCrack(){
+    try{
+      const t = audioCtx.currentTime;
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random()*2-1) * (1 - i / bufferSize); // decreasing noise
+      }
+      const whiteNoise = audioCtx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.4, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      whiteNoise.connect(g); g.connect(audioCtx.destination);
+      whiteNoise.start(t); whiteNoise.stop(t + 0.6);
+    }catch(e){}
+  }
+
+  // Move 'no' button to a random position inside buttonArea bounds
+  function runAway() {
+    const areaRect = buttonArea.getBoundingClientRect();
+    const noRect = noBtn.getBoundingClientRect();
+    // Compute safe area to keep button fully visible (padding)
+    const pad = 10;
+    const minX = pad;
+    const maxX = Math.max( pad, areaRect.width - noRect.width - pad );
+    const minY = - noRect.height/2; // allow slight vertical movement
+    const maxY = Math.max( -noRect.height/2, areaRect.height - noRect.height/2 );
+    // random coords
+    const newX = Math.floor(Math.random() * (maxX - minX + 1)) + minX;
+    const newY = Math.floor(Math.random() * (maxY - minY + 1)) + minY;
+    // apply transform relative to center area
+    // center is where buttons start (they use normal flow). We'll use absolute positioning to move.
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+    noBtn.style.transition = 'transform 380ms cubic-bezier(.2,.9,.2,1), left 420ms ease, top 420ms ease';
+    // small bounce effect
+    noBtn.style.transform = 'translateY(-6px)';
+    setTimeout(()=> noBtn.style.transform = 'translateY(0)', 420);
+  }
+
+  // Show mini popup with message
+  function showMini(msg){
+    miniPopup.textContent = msg;
+    miniPopup.classList.add('show');
+    playPop();
+    setTimeout(()=> miniPopup.classList.remove('show'), 1600);
+  }
+
+  // When NO clicked
+  function handleNoClick(e){
+    // prevent default focus/click issues: block repeated clicks briefly
+    noBtn.disabled = true;
+    setTimeout(()=> noBtn.disabled = false, 480);
+
+    // increment and show message (loop)
+    showMini(messages[ noClickCount % loopLimit ]);
+    noClickCount++;
+    runAway();
+    // small audio/pop
+    playPop();
+  }
+
+  // When YES clicked - run celebration sequence
+  let celebrated = false;
+  function handleYesClick(e){
+    if(celebrated) return;
+    celebrated = true;
+
+    // fast visual transform
+    document.body.style.background = "linear-gradient(135deg,#ffeff7,#e9fff6)";
+    card.style.transform = 'scale(1.02)';
+    card.style.transition = 'transform 420ms ease';
+    // spawn confetti and bursts
+    spawnConfetti(40);
+    spawnBursts(6);
+    // play some party sounds
+    setTimeout(()=> playCrack(), 120);
+    setTimeout(()=> playPop(), 200);
+    setTimeout(()=> playCrack(), 360);
+
+    // show final modal after tiny delay
+    setTimeout(()=> finalCard.classList.add('show'), 700);
+  }
+
+  // Confetti generation
+  function spawnConfetti(n){
+    const colors = ['#ff9ac0','#ffd36b','#8be2c9','#9ac3ff','#e1b0ff'];
+    const w = window.innerWidth, h = window.innerHeight;
+    for(let i=0;i<n;i++){
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.width = Math.floor(6 + Math.random()*14) + 'px';
+      el.style.height = Math.floor(10 + Math.random()*20) + 'px';
+      el.style.left = (Math.random()*100) + '%';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.opacity = 1;
+      // random delay and duration scaling
+      el.style.animationDuration = (1800 + Math.random()*1600) + 'ms';
+      el.style.animationDelay = (Math.random()*300) + 'ms';
+      // random rotate
+      el.style.transform = `translateY(-30vh) rotate(${Math.random()*360}deg)`;
+      celebrate.appendChild(el);
+      // cleanup after animation ends
+      setTimeout(()=> el.remove(), 3200);
+    }
+  }
+
+  // Bursts (firecracker-like)
+  function spawnBursts(n){
+    for(let i=0;i<n;i++){
+      const x = (10 + Math.random()*80); // percent across width
+      const burst = document.createElement('div');
+      burst.className = 'burst';
+      burst.style.left = x + '%';
+      burst.style.top = (-20 - Math.random()*10) + 'px';
+      celebrate.appendChild(burst);
+      // create sparks
+      const sparks = 8 + Math.floor(Math.random()*8);
+      for(let s=0;s<sparks;s++){
+        const sp = document.createElement('div');
+        sp.className = 'spark';
+        sp.style.left = '0px';
+        sp.style.top = '0px';
+        sp.style.background = ['#ffd36b','#ff9ac0','#9ac3ff','#8be2c9'][Math.floor(Math.random()*4)];
+        // random animation using CSS transition via JS
+        sp.style.opacity = 1;
+        burst.appendChild(sp);
+        (function(sp){
+          const dx = (Math.random()*160 - 80);
+          const dy = (40 + Math.random()*120) * -1;
+          const rot = Math.random()*720;
+          sp.animate([
+            { transform: 'translate(0px,0px) scale(1)', opacity:1 },
+            { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(.85)`, opacity:0 }
+          ], { duration: 700 + Math.random()*500, easing:'cubic-bezier(.2,.8,.2,1)'});
+        })(sp);
+      }
+      // schedule burst removal
+      setTimeout(()=> burst.remove(), 1600 + Math.random()*800);
+    }
+  }
+
+  // initialize button positions centered nicely
+  function resetPositions(){
+    // ensure noBtn is in normal flow initially
+    noBtn.style.position = 'static';
+    noBtn.style.left = '';
+    noBtn.style.top = '';
+    noBtn.style.transition = '';
+    noBtn.style.transform = '';
+  }
+
+  // Hook events
+  noBtn.addEventListener('click', handleNoClick);
+  yesBtn.addEventListener('click', function(e){
+    // unlock audio context on user gesture
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    handleYesClick();
+  });
+
+  // 'thank you' button
+  document.getElementById('thankBtn').addEventListener('click', function(){
+    // extra confetti & sound
+    spawnConfetti(60);
+    spawnBursts(8);
+    playPop(); setTimeout(playCrack,180);
+    // small flourish
+    finalCard.querySelector('div').textContent = "💕 thank you sooo much! 💕";
+  });
+
+  // Keep no button moving if user tries to focus with keyboard tab (optional)
+  noBtn.addEventListener('mouseenter', function(){
+    // a light playful move on hover
+    if(!celebrated) {
+      runAway();
+    }
+  });
+
+  // On page load, small entrance anim
+  window.addEventListener('load', () => {
+    resetPositions();
+    card.style.transform = 'translateY(-6px)';
+    setTimeout(()=> card.style.transform = 'translateY(0)', 260);
+  });
+
+  // Accessibility: make keyboard user able to still interact (YES works by Enter/Space)
+  noBtn.addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      handleNoClick();
+    }
+  });
+  yesBtn.addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      handleYesClick();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
